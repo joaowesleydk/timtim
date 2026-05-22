@@ -1,9 +1,11 @@
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import { C, useApp } from "../context/AppContext";
 
 export default function Header() {
   const { state } = useApp();
+  const router = useRouter();
   const initial = state.userName?.[0]?.toUpperCase() ?? "U";
 
   return (
@@ -17,9 +19,9 @@ export default function Header() {
           <Ionicons name="notifications-outline" size={22} color={C.text} />
           <View style={styles.notifDot} />
         </TouchableOpacity>
-        <View style={styles.avatar}>
+        <TouchableOpacity style={styles.avatar} onPress={() => router.push("/perfil")}>
           <Text style={styles.avatarText}>{initial}</Text>
-        </View>
+        </TouchableOpacity>
       </View>
     </View>
   );

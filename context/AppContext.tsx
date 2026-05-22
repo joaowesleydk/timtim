@@ -49,6 +49,7 @@ type State = {
   production: ProductionEntry[];
   expenses: ExpenseEntry[];
   userName: string;
+  isLoggedIn: boolean;
 };
 
 type Action =
@@ -66,7 +67,8 @@ type Action =
   | { type: "DELETE_PRODUCTION"; payload: string }
   | { type: "ADD_EXPENSE"; payload: ExpenseEntry }
   | { type: "DELETE_EXPENSE"; payload: string }
-  | { type: "SET_USERNAME"; payload: string };
+  | { type: "SET_USERNAME"; payload: string }
+  | { type: "SET_LOGGED_IN"; payload: boolean };
 
 const initialState: State = {
   flavors: [],
@@ -74,7 +76,8 @@ const initialState: State = {
   orders: [],
   production: [],
   expenses: [],
-  userName: "Karina",
+  userName: "",
+  isLoggedIn: false,
 };
 
 function reducer(state: State, action: Action): State {
@@ -94,6 +97,7 @@ function reducer(state: State, action: Action): State {
     case "ADD_EXPENSE": return { ...state, expenses: [...state.expenses, action.payload] };
     case "DELETE_EXPENSE": return { ...state, expenses: state.expenses.filter(e => e.id !== action.payload) };
     case "SET_USERNAME": return { ...state, userName: action.payload };
+    case "SET_LOGGED_IN": return { ...state, isLoggedIn: action.payload };
     default: return state;
   }
 }
@@ -125,16 +129,16 @@ export function useApp() {
 export const today = () => format(new Date(), "yyyy-MM-dd");
 export const uid = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
 
-// Design tokens — matching the screenshot exactly
 export const C = {
-  primary: "#E8547A",       // pink/rose — main brand color
-  primaryLight: "#FFF0F3",  // very light pink background
-  accent: "#F4A261",        // orange accent
-  bg: "#F7F8FC",            // page background (light gray-white)
+  primary: "#E8547A",       // rosa principal
+  primaryLight: "#FFF0F3",  // rosa claro
+  wine: "#3D0A1E",          // vinho escuro (botões principais)
+  wineLight: "#F5E8EC",     // vinho claro
+  bg: "#FDF6F0",            // creme (fundo)
   card: "#FFFFFF",
-  border: "#F0EEF6",
-  text: "#1A1A2E",          // dark navy text
-  textSub: "#9B9BB4",       // muted subtitle
+  border: "#EDE8E3",        // borda suave creme
+  text: "#1A1A2E",
+  textSub: "#9B9BB4",
   green: "#27AE60",
   greenLight: "#E8F8EF",
   orange: "#F4A261",
@@ -144,5 +148,6 @@ export const C = {
   purple: "#7C5CBF",
   purpleLight: "#F0EBFF",
   navBg: "#FFFFFF",
-  shadow: "#C4C4E0",
+  shadow: "#D4B8BE",
+  accent: "#F4A261",
 };
